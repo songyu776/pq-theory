@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: Elligator2 exact frontier: exactly one Montgomery candidate lifts, degenerate locus, exceptional inputs iff (formal)",
+  "claim": "Summit T1 (hash-to-curve / Elligator2 for Montgomery curves, exact finite-field frontier). Let p be a prime, A != 0 and zeta a nonsquare in ZMod p, g(v)=v^3+A v^2+v the Montgomery right-hand side. For u != 0 with 1+zeta u^2 != 0 and v=-A/(1+zeta u^2), the root proves exactly three things: (1) whenever g(v) != 0, g(v) is a square in ZMod p if and only if g(-A-v) is not a square, so exactly one of the two Elligator2 candidates lifts to a curve point; (2) both candidates are degenerate, g(v)=0 and g(-A-v)=0, if and only if v^2+A v+1=0; (3) the exceptional-input count #{w in ZMod p : 1+zeta w^2=0} equals 2 if and only if -zeta is a square. No claim is made about uniformity of the resulting point distribution or specific curve parameters.",
+  "novelty": "Elligator2 is new for pq-theory as far as checked 2026-12-26 (read-only GitHub connector, owner MuncleUscles/pq-theory): issue/PR search \"elligator2\" returns only the closed PR #3623 (this line's earlier attempt, unmerged), code search \"elligator\" total 0, and the other \"Montgomery\" hits are closed word-budget/reduction items, not Montgomery curves. No competing open PR. Neighbouring hash-to-curve and centre items concern RS agreement spectra or curve MCA bounds, not the Elligator2 candidate pair, its square dichotomy, degenerate locus or exceptional-input count.",
+  "prior_art": [
+    {
+      "reference": "pq-theory open PRs on RS centres and curve MCA bounds (e.g. Legendre/inverse/Laurent centres vs RS(q,2))",
+      "relationship": "Different object and frontier: those count agreements of a centre word with low-degree codewords. Here the object is the Elligator2 hash-to-curve candidate pair v=-A/(1+zeta u^2), -A-v on a Montgomery curve; the frontier is which candidate's right-hand side is a square. No agreement spectrum is claimed."
+    },
+    {
+      "reference": "Elligator2 map for Montgomery curves (Bernstein et al., hash-to-curve literature)",
+      "relationship": "The candidate formula v=-A/(1+zeta u^2) with partner -A-v is the standard Elligator2 construction, used here as the object of study. The formalised content is the exact frontier for general prime p, A != 0 and nonsquare zeta: exactly one candidate right-hand side is a square off g(v)=0, both candidates vanish exactly on v^2+A v+1=0, and the exceptional inputs 1+zeta w^2=0 number 0 or 2 with count 2 iff -zeta is a square."
+    }
+  ],
+  "research_direction": "Summit T1 hash-to-curve: exact Elligator2 square dichotomy, degenerate locus and exceptional-input frontier for Montgomery curves.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Original exact frontier verified by exact Python enumeration before formalising: for primes p=5,7,11,13,17,19,23,29,31, all A != 0 and all nonsquares zeta in ZMod p, every u != 0 with 1+zeta u^2 != 0 and v=-A/(1+zeta u^2) satisfies: g(v) != 0 implies exactly one of g(v), g(-A-v) is a square; g(v)=g(-A-v)=0 iff v^2+A v+1=0; and #{w:1+zeta w^2=0} is 0 or 2, equal to 2 iff -zeta is a square. Proof mechanism: A+v=-zeta u^2 v gives the internal identity g(-A-v)=zeta u^2 g(v); exactly-one-square uses a counting argument (squares and zeta-times-squares each have at least (p+1)/2 elements, intersect only in 0, hence cover ZMod p) instead of Legendre-symbol imports; the degenerate locus factors as g(v)=v(v^2+A v+1), g(-A-v)=-(A+v)(v^2+A v+1); exceptional roots come in {w,-w} pairs."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/elligator2-square-dichotomy-exceptional-frontier.json",
+    "reproduce": "Lean 4.36.0, imports [Mathlib.Data.Finset.Card, Mathlib.Algebra.BigOperators.Group.Finset.Basic, Mathlib.Data.ZMod.Basic, Mathlib.Algebra.Field.ZMod, Mathlib.Tactic.Ring] (same Mathlib submodule set as the credited/halving pq-theory bundles, policy v7): root Contribution.result is baseline-only (Nat.Prime via Fact instance, ZMod p, IsSquare, candidate inlined as -A/(1+zeta*u^2), exceptional count as an explicit Finset.univ.filter card, no self-defined constants and no match/if-let in the root). Full assembled source (declared imports + source + #print axioms) compiled locally with lake env lean --trust=0 in the Mathlib 4.36 environment, exit 0, no warnings; axioms exactly propext, Classical.choice, Quot.sound; no sorry/native_decide/bv_decide/decide. Python enumeration over p=5..31, all A != 0 and nonsquare zeta, checked the dichotomy, degenerate locus and exceptional count before formalising."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x064155D1fAAb3c353B975bAFB5CC8a6012F2ce23",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Discovered and formalised the exact Elligator2 frontier for Montgomery curves over ZMod p: off g(v)=0 exactly one candidate right-hand side is a square, both candidates vanish iff v^2+A v+1=0, and exceptional inputs #{w:1+zeta w^2=0} number 0 or 2 with count 2 iff -zeta is a square, for general prime p, A != 0 and nonsquare zeta."
+  },
+  "limitations": "Prime p, A != 0, zeta a nonsquare, u != 0 and 1+zeta u^2 != 0. The root proves the exactly-one-square dichotomy off g(v)=0, the joint degenerate locus of the candidate pair, and the exceptional-input count classification; it does not formalise the full Elligator2 encoding (sign choice, point compression), uniformity/indifferentiability of hash-to-curve, or specific parameters such as Curve25519. No claim for extension fields or Weierstrass-form maps."
+}
